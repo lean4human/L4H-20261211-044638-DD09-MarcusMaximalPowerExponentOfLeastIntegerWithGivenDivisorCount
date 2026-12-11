@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source starts at index two, which Lean includes. Zero and one fail the antecedent, as the offset requires.",
+      "clause": "index-domain",
+      "conclusion": "The conjectured equality is required for each admissible index, with all witnesses chosen inside that scope.",
+      "definitions": "The index is the input to the divisor sequence and specifies the required number of positive divisors.",
+      "dependencies": "The domain uses the offset in the OEIS entry and the standard order on natural numbers.",
+      "hypotheses": "The natural number type and the lower bound together express the same domain as the positive index range of the source.",
+      "nonvacuity": "Two satisfies the index condition and is the first entry of the source sequence.",
+      "quantifiers": "Every integer index at least two appears under the universal quantifier, with the lower bound in its antecedent.",
+      "scope_and_credit": "Marcus applies his conjecture to the sequence authored by Ivan Neretin, with the domain specified by that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one contributes zero, and the index itself contributes its positive predecessor. Both are included.",
+      "clause": "divisor-minus-one-gcd",
+      "conclusion": "The locally bound exponent is the OEIS sequence value on the left side of the conjectured equality.",
+      "definitions": "The finite divisor set is mapped by subtracting one before taking its greatest common divisor.",
+      "dependencies": "This clause uses Mathlib natural divisors and the finite greatest common divisor, together with the OEIS sequence definition.",
+      "hypotheses": "The index is at least two and every divisor in the finite set is positive, so natural subtraction is exact here.",
+      "nonvacuity": "The index itself is a divisor and its predecessor is positive, so the greatest common divisor is positive.",
+      "quantifiers": "For the given admissible index the greatest common divisor is taken over all its positive divisors.",
+      "scope_and_credit": "Neretin receives sequence credit. Marcus proposed identifying its value with the greatest exponent for the least integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count condition excludes one on this index range because one has exactly one positive divisor.",
+      "clause": "positive-integer-and-divisor-count",
+      "conclusion": "The first two conditions on the existential witness make it an eligible positive integer for the minimization.",
+      "definitions": "The cardinality of the finite set of positive divisors is the divisor counting function used in the published statement.",
+      "dependencies": "This is the divisor count in the linked least-integer sequence, expressed with Mathlib natural divisors and finite set cardinality.",
+      "hypotheses": "The chosen integer is at least one, and the count equation imposes the prescribed index exactly.",
+      "nonvacuity": "A power of two with exponent one less than the index has exactly as many positive divisors as the index.",
+      "quantifiers": "For each admissible index the Lean target chooses a natural number with exactly the specified number of divisors.",
+      "scope_and_credit": "The condition implements the divisor-count part of the least-integer definition linked in Marcus’s comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is itself admissible for the universal comparison, which allows equality.",
+      "clause": "least-eligible-integer",
+      "conclusion": "The order goes from the witness to the arbitrary candidate, making the witness the least admissible integer.",
+      "definitions": "A positive witness with the required count is least when it is at most every positive integer with that count.",
+      "dependencies": "The linked least-integer sequence gives the meaning of this comparison, and Lean uses ordinary natural number order.",
+      "hypotheses": "Each comparison candidate is positive and satisfies the same exact divisor count as the witness.",
+      "nonvacuity": "Powers of two supply admissible numbers for every index in range, and the positive natural numbers are well ordered.",
+      "quantifiers": "The same existential witness is compared with every positive integer whose divisor count equals the index.",
+      "scope_and_credit": "The linked sequence supplies the least-integer definition used by Marcus in the inner part of the composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is allowed. Bases below two are excluded because the count condition forces the chosen integer to be at least two.",
+      "clause": "proposed-exponent-is-attained",
+      "conclusion": "Raising the realized base to the greatest common divisor gives the chosen least positive integer exactly.",
+      "definitions": "An admissible power representation has a natural base at least two and a positive integer exponent.",
+      "dependencies": "The linked greatest-exponent sequence supplies the representation definition, with natural exponentiation in Lean.",
+      "hypotheses": "The greatest common divisor is required to be at least one and the realized base is at least two.",
+      "nonvacuity": "Every integer at least two has a power representation of exponent one, using that same integer as base.",
+      "quantifiers": "For the chosen least integer the existential base may depend on the index and must realize the fixed proposed exponent.",
+      "scope_and_credit": "Attainment encodes one part of Marcus’s proposed equality with the maximum exponent from the linked sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last comparison includes the attained representation and any exponent-one representation of the least integer.",
+      "clause": "proposed-exponent-bounds-all-powers",
+      "conclusion": "The candidate exponent is at most the proposed exponent, which gives the upper bound in the required direction.",
+      "definitions": "An attained exponent is maximal when every positive exponent giving a valid power representation is at most it.",
+      "dependencies": "The linked greatest-exponent sequence requires a maximum, expressed using natural exponentiation and order.",
+      "hypotheses": "The comparison applies whenever the base is at least two, the exponent is positive and its power is the selected integer.",
+      "nonvacuity": "The preceding existence condition supplies an admissible base for the proposed exponent in this universal comparison.",
+      "quantifiers": "Every candidate base and exponent for a representation of the same least integer is bound by the final universal quantifier.",
+      "scope_and_credit": "Universal maximality records the meaning of the outer sequence in Marcus’s conjecture for the selected least integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the least integer is two and the greatest common divisor and greatest exponent both equal one.",
+      "clause": "marcus-universal-equality",
+      "conclusion": "Leastness identifies the intended integer, and positive attainment plus the universal upper bound identifies its greatest exponent as the greatest common divisor.",
+      "definitions": "The left side is the divisor-minus-one greatest common divisor. The right side is the maximum exponent of the least positive integer with the prescribed divisor count.",
+      "dependencies": "The OEIS comment combines the entry’s sequence with two linked definitions, and the formal statement requires only Mathlib.",
+      "hypotheses": "The index, divisors, least integer, bases and exponents have the positivity conditions of their respective source definitions.",
+      "nonvacuity": "The index range and divisor-count set are nonempty. The target asserts attainment at the specified greatest common divisor as well as maximality.",
+      "quantifiers": "For every index at least two, the same least integer is used for the attained exponent and for all competing representations.",
+      "scope_and_credit": "Michel Marcus proposed the full equality. The separate Wiseman and Ordowski statements give other descriptions of the divisor-minus-one greatest common divisor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2c30b6fe7c4a57474c14d7b0cd1a0142871d9050a7607aae672e6f84ddfe689",
+  "repository": "lean4human/L4H-20261211-044638-DD09-MarcusMaximalPowerExponentOfLeastIntegerWithGivenDivisorCount",
+  "reviewer_operation": "site-review-zspRelrrmHzBVOb0RCnNDydoOzmgfgRWPPWkWP28up0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS title and offset fix the left side and the universal index range. Both linked titles in Marcus’s dated comment fix the least integer and the maximum exponent, and his composition asserts their equality with the entry’s value. The frozen manuscript and target preserve the count, leastness, positive attainment and the upper bound over every admissible power representation.",
+  "source_digest": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9",
+  "target_id": "proposition"
+}
