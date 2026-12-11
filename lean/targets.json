@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-044638-DD09-MarcusMaximalPowerExponentOfLeastIntegerWithGivenDivisorCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\tau(m)$ be the number of positive divisors of the positive integer $m$. For each integer $n\\ge 2$, let $M(n)$ be the least positive integer $m$ with $\\tau(m)=n$, and let\n$$a(n)=\\gcd\\{d-1\\mid d\\in\\mathbb{Z}_{>0},\\ d\\mid n\\}.$$\nFor each integer $m\\ge 2$, let $E(m)$ be the largest integer $e\\ge 1$ for which $m=b^e$ for some integer $b\\ge 2$.\n\nMarcus conjectured that for every integer $n\\ge 2$,\n$$a(n)=E(M(n)).$$",
+          "title": "Marcus’s conjecture on the maximal power exponent of the least integer with a given divisor count",
+          "value": "The conjecture connects a greatest common divisor formed from the divisors of the index to a power representation of the least positive integer with that divisor count."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，记其正约数个数为 $\\tau(m)$。对每个整数 $n\\ge 2$，记满足 $\\tau(m)=n$ 的最小正整数 $m$ 为 $M(n)$，并令\n$$a(n)=\\gcd\\{d-1\\mid d\\in\\mathbb{Z}_{>0},\\ d\\mid n\\}.$$\n对每个整数 $m\\ge 2$，记 $E(m)$ 为使得存在整数 $b\\ge 2$ 满足 $m=b^e$ 的最大整数 $e\\ge 1$。\n\n马库斯猜想，对每个整数 $n\\ge 2$，都有\n$$a(n)=E(M(n)).$$",
+          "title": "马库斯关于给定约数个数的最小正整数的最大幂指数的猜想",
+          "value": "该猜想把由下标的正约数求得的最大公约数，与恰有下标个正约数的最小正整数的幂表示联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Marcus"
+        ],
+        "locator": "The On-Line Encyclopedia of Integer Sequences, entry on the greatest common divisor of the positive divisors decreased by one, Comments, November 10, 2015.",
+        "path": "README.md",
+        "prior_credit": "Michel Marcus proposed the identity in his comment. Ivan Neretin authored the sequence whose terms are the greatest common divisors of the positive divisors decreased by one.",
+        "revision": "e94184a4d1b467d25cf71f273b0d272329ac6fe3",
+        "sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9"
+      },
+      "state": "preparing",
+      "target_digest": "c1a900ded7710c9899e725be54dca91dd5ba4fb8611233dabffdc974a207f72d"
+    }
+  }
 }
