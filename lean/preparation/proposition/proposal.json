@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence index is an integer $n\\ge 2$. Divisors are positive, and the exponent in a power representation may be one.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\gcd\\{d-1\\mid d\\in\\mathbb{Z}_{>0},\\ d\\mid n\\}.$$",
+      "id": "divisor-minus-one-gcd",
+      "lean_fragment": "let exponent := n.divisors.gcd (fun d => d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\tau(m)$ be the number of positive divisors of the positive integer $m$.",
+      "id": "positive-integer-and-divisor-count",
+      "lean_fragment": "    ∃ m : ℕ,\n      1 ≤ m ∧\n      m.divisors.card = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $M(n)$ be the least positive integer $m$ with $\\tau(m)=n$",
+      "id": "least-eligible-integer",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → k.divisors.card = n → m ≤ k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 2$, let $E(m)$ be the largest integer $e\\ge 1$ for which $m=b^e$ for some integer $b\\ge 2$.",
+      "id": "proposed-exponent-is-attained",
+      "lean_fragment": "      1 ≤ exponent ∧\n      (∃ b : ℕ, 2 ≤ b ∧ m = b ^ exponent) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 2$, let $E(m)$ be the largest integer $e\\ge 1$ for which $m=b^e$ for some integer $b\\ge 2$.",
+      "id": "proposed-exponent-bounds-all-powers",
+      "lean_fragment": "(∀ (b e : ℕ), 2 ≤ b → 1 ≤ e → m = b ^ e → e ≤ exponent)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Marcus conjectured that for every integer $n\\ge 2$,\n$$a(n)=E(M(n)).$$",
+      "id": "marcus-universal-equality",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    let exponent := n.divisors.gcd (fun d => d - 1)\n    ∃ m : ℕ,\n      1 ≤ m ∧\n      m.divisors.card = n ∧\n      (∀ k : ℕ, 1 ≤ k → k.divisors.card = n → m ≤ k) ∧\n      1 ≤ exponent ∧\n      (∃ b : ℕ, 2 ≤ b ∧ m = b ^ exponent) ∧\n      (∀ (b e : ℕ), 2 ≤ b → 1 ≤ e → m = b ^ e → e ≤ exponent)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e94184a4d1b467d25cf71f273b0d272329ac6fe3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the smallest integer by its divisor count and minimality. It requires the proposed exponent to be attained and to bound every admissible power exponent.",
+      "credit": "Michel Marcus proposed the conjecture in his November 10, 2015 comment in the On-Line Encyclopedia of Integer Sequences. Ivan Neretin authored the sequence on the left side.",
+      "motivation": "The conjecture relates the greatest common divisor obtained by subtracting one from each positive divisor of an index to the highest power exponent of the least positive integer with that many positive divisors.",
+      "statement": "Let $\\tau(m)$ be the number of positive divisors of the positive integer $m$. For each integer $n\\ge 2$, let $M(n)$ be the least positive integer $m$ with $\\tau(m)=n$, and let\n$$a(n)=\\gcd\\{d-1\\mid d\\in\\mathbb{Z}_{>0},\\ d\\mid n\\}.$$\nFor each integer $m\\ge 2$, let $E(m)$ be the largest integer $e\\ge 1$ for which $m=b^e$ for some integer $b\\ge 2$.\n\nMarcus conjectured that for every integer $n\\ge 2$,\n$$a(n)=E(M(n)).$$",
+      "title": "Marcus’s conjecture on the maximal power exponent of the least integer with a given divisor count"
+    },
+    "zh": {
+      "contribution": "形式化目标通过正约数个数与最小性确定所求整数，并要求猜想给出的指数能在幂表示中取到，且不小于任何符合条件的幂指数。",
+      "credit": "米歇尔·马库斯于二〇一五年十一月十日在《整数数列在线百科全书》的评论中提出该猜想。等式左侧的数列由 Ivan Neretin 提交。",
+      "motivation": "猜想把下标的各个正约数减一后所得的最大公约数，与恰有该下标个正约数的最小正整数的最大幂指数联系起来。",
+      "statement": "对正整数 $m$，记其正约数个数为 $\\tau(m)$。对每个整数 $n\\ge 2$，记满足 $\\tau(m)=n$ 的最小正整数 $m$ 为 $M(n)$，并令\n$$a(n)=\\gcd\\{d-1\\mid d\\in\\mathbb{Z}_{>0},\\ d\\mid n\\}.$$\n对每个整数 $m\\ge 2$，记 $E(m)$ 为使得存在整数 $b\\ge 2$ 满足 $m=b^e$ 的最大整数 $e\\ge 1$。\n\n马库斯猜想，对每个整数 $n\\ge 2$，都有\n$$a(n)=E(M(n)).$$",
+      "title": "马库斯关于给定约数个数的最小正整数的最大幂指数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-044638-DD09-MarcusMaximalPowerExponentOfLeastIntegerWithGivenDivisorCount",
+  "review_scope": {
+    "boundary_cases": "The offset includes index two and excludes zero and one. The divisor one contributes zero to the greatest common divisor, and exponent one remains permitted.",
+    "correspondence": {
+      "conclusion": "The greatest common divisor is attained as an exponent and bounds every eligible exponent of the least positive integer of the prescribed divisor count.",
+      "correspondence": "The finite divisor set gives the left side. A witness with the exact count and leastness gives the inner sequence. Attainment and the universal upper bound give the outer sequence.",
+      "definitions": "The source entry fixes the greatest common divisor. The linked sequences give the least positive integer with the prescribed divisor count and the largest exponent of a power representation.",
+      "hypotheses": "The entry starts at index two. Divisors and the integer counted are positive, and a power representation uses a base at least two and a positive exponent, including one.",
+      "reviewer": "site-review-zspRelrrmHzBVOb0RCnNDydoOzmgfgRWPPWkWP28up0",
+      "scope": "The target formalizes the whole conjecture in the Marcus comment, across the full index range of the entry.",
+      "source_statement": "Michel Marcus conjectures that the divisor-minus-one greatest common divisor of each index equals the largest power exponent of the least positive integer with exactly that many divisors."
+    },
+    "dependencies": "The sequence name, offset, Marcus comment and the definitions in its linked titles supply the mathematical reading. Lean uses Mathlib.",
+    "domains": "All Lean variables range over natural numbers. The source restrictions on the index, positive counted integer, base and exponent are retained.",
+    "nonvacuity": "For every eligible index a power of two with exponent one less than the index supplies a number with the prescribed count. The least such number is at least two and admits a representation of exponent one.",
+    "preparer": "site-publication-e94184a4d1b467d25cf71f273b0d272329ac6fe3",
+    "reviewer": "site-review-zspRelrrmHzBVOb0RCnNDydoOzmgfgRWPPWkWP28up0",
+    "source_sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9",
+    "target_digest": "c1a900ded7710c9899e725be54dca91dd5ba4fb8611233dabffdc974a207f72d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Marcus"
+    ],
+    "locator": "The On-Line Encyclopedia of Integer Sequences, entry on the greatest common divisor of the positive divisors decreased by one, Comments, November 10, 2015.",
+    "path": "README.md",
+    "prior_credit": "Michel Marcus proposed the identity in his comment. Ivan Neretin authored the sequence whose terms are the greatest common divisors of the positive divisors decreased by one.",
+    "revision": "e94184a4d1b467d25cf71f273b0d272329ac6fe3",
+    "sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9"
+  },
+  "source_digest": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9",
+  "sources": {
+    "README.md": {
+      "sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let exponent := n.divisors.gcd (fun d => d - 1)\n    ∃ m : ℕ,\n      1 ≤ m ∧\n      m.divisors.card = n ∧\n      (∀ k : ℕ, 1 ≤ k → k.divisors.card = n → m ≤ k) ∧\n      1 ≤ exponent ∧\n      (∃ b : ℕ, 2 ≤ b ∧ m = b ^ exponent) ∧\n      (∀ (b e : ℕ), 2 ≤ b → 1 ≤ e → m = b ^ e → e ≤ exponent)\n",
+    "state": "preparing",
+    "target_digest": "c1a900ded7710c9899e725be54dca91dd5ba4fb8611233dabffdc974a207f72d"
+  },
+  "target_id": "proposition"
+}
