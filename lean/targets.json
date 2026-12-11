@@ -24,6 +24,30 @@
           "value": "该猜想把由下标的正约数求得的最大公约数，与恰有下标个正约数的最小正整数的幂表示联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset includes index two and excludes zero and one. The divisor one contributes zero to the greatest common divisor, and exponent one remains permitted.",
+        "correspondence": {
+          "conclusion": "The greatest common divisor is attained as an exponent and bounds every eligible exponent of the least positive integer of the prescribed divisor count.",
+          "correspondence": "The finite divisor set gives the left side. A witness with the exact count and leastness gives the inner sequence. Attainment and the universal upper bound give the outer sequence.",
+          "definitions": "The source entry fixes the greatest common divisor. The linked sequences give the least positive integer with the prescribed divisor count and the largest exponent of a power representation.",
+          "hypotheses": "The entry starts at index two. Divisors and the integer counted are positive, and a power representation uses a base at least two and a positive exponent, including one.",
+          "reviewer": "site-review-zspRelrrmHzBVOb0RCnNDydoOzmgfgRWPPWkWP28up0",
+          "scope": "The target formalizes the whole conjecture in the Marcus comment, across the full index range of the entry.",
+          "source_statement": "Michel Marcus conjectures that the divisor-minus-one greatest common divisor of each index equals the largest power exponent of the least positive integer with exactly that many divisors."
+        },
+        "dependencies": "The sequence name, offset, Marcus comment and the definitions in its linked titles supply the mathematical reading. Lean uses Mathlib.",
+        "domains": "All Lean variables range over natural numbers. The source restrictions on the index, positive counted integer, base and exponent are retained.",
+        "evidence": {
+          "audit_sha256": "87a83affa41aca72e27ee3e78998ebb86923666c2ba13fc51f46f93860b49788",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2c30b6fe7c4a57474c14d7b0cd1a0142871d9050a7607aae672e6f84ddfe689"
+        },
+        "nonvacuity": "For every eligible index a power of two with exponent one less than the index supplies a number with the prescribed count. The least such number is at least two and admits a representation of exponent one.",
+        "preparer": "site-publication-e94184a4d1b467d25cf71f273b0d272329ac6fe3",
+        "reviewer": "site-review-zspRelrrmHzBVOb0RCnNDydoOzmgfgRWPPWkWP28up0",
+        "source_sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9",
+        "target_digest": "c1a900ded7710c9899e725be54dca91dd5ba4fb8611233dabffdc974a207f72d"
+      },
       "source": {
         "authors": [
           "Michel Marcus"
@@ -34,7 +58,7 @@
         "revision": "e94184a4d1b467d25cf71f273b0d272329ac6fe3",
         "sha256": "2316e8da4c089f4306f6cf861bcef886efb61d6721302aa1bd5e132dc2631dd9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1a900ded7710c9899e725be54dca91dd5ba4fb8611233dabffdc974a207f72d"
     }
   }
